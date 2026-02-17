@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en-IN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>KoinX Trade Report Extractor</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <div id="app">
+    <!-- Main Screen: Exchange List -->
+    <div id="screen-main" class="screen active">
+      <header class="header">
+        <div class="logo-row">
+          <h1 class="title">KoinX</h1>
+          <span class="subtitle">Trade Report Extractor</span>
+        </div>
+      </header>
+
+      <!-- Active job banner — shown by popup.js when a job is in progress -->
+      <div id="job-banner" class="job-banner hidden">
+        <span class="job-banner-dot"></span>
+        <span id="job-banner-text" class="job-banner-text"></span>
+      </div>
+
+      <div class="search-container">
+        <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="11" cy="11" r="8" />
+          <line x1="21" y1="21" x2="16.65" y2="16.65" />
+        </svg>
+        <input
+          type="text"
+          id="search-input"
+          class="search-input"
+          placeholder="Search exchanges..."
+          autocomplete="off"
+        />
+      </div>
+
+      <div id="exchange-list" class="exchange-list">
+        <!-- Populated by popup.js -->
+      </div>
+
+      <div id="no-results" class="no-results hidden">
+        No exchanges found.
+      </div>
+
+      <footer class="footer">
+        <span>Powered by <strong>KoinX</strong></span>
+      </footer>
+    </div>
+
+    <!-- Exchange-specific screens are injected here -->
+    <div id="screen-exchange" class="screen">
+      <div id="exchange-screen-content"></div>
+    </div>
+  </div>
+
+  <script src="popup.js" type="module"></script>
+</body>
+</html>

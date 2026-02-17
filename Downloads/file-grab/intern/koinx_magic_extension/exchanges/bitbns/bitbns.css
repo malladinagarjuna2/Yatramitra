@@ -1,0 +1,213 @@
+/* ===== BitBNS Exchange Screen ===== */
+
+/* ── Description text ─────────────────────────────────────────────────── */
+
+.bitbns-desc {
+  font-size: 13px;
+  color: var(--color-text-secondary);
+  line-height: 1.6;
+  margin-bottom: 20px;
+}
+
+/* ── Date form ────────────────────────────────────────────────────────── */
+
+.date-form {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.form-label {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--color-text-secondary);
+  text-transform: uppercase;
+  letter-spacing: 0.7px;
+}
+
+.form-input {
+  width: 100%;
+  padding: 10px 12px;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  color: var(--color-text);
+  font-size: 13px;
+  outline: none;
+  transition: border-color var(--transition);
+  /* Render the date picker chrome in dark mode where supported */
+  color-scheme: dark;
+}
+
+.form-input:focus {
+  border-color: var(--color-primary);
+}
+
+/* ── Validation error ──────────────────────────────────────────────────── */
+
+.form-error {
+  font-size: 12px;
+  color: #f87171;
+  padding: 8px 12px;
+  background: rgba(248, 113, 113, 0.08);
+  border: 1px solid rgba(248, 113, 113, 0.25);
+  border-radius: var(--radius-sm);
+  line-height: 1.5;
+}
+
+/* ── Submit button ─────────────────────────────────────────────────────── */
+
+.btn-submit {
+  width: 100%;
+  padding: 12px;
+  margin-top: 4px;
+  background: var(--color-primary);
+  color: #fff;
+  border: none;
+  border-radius: var(--radius-sm);
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background var(--transition), opacity var(--transition);
+}
+
+.btn-submit:hover:not(:disabled) {
+  background: var(--color-primary-hover);
+}
+
+.btn-submit:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+/* ── Progress card ─────────────────────────────────────────────────────── */
+
+.progress-card {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+/* ── Step list ─────────────────────────────────────────────────────────── */
+
+.step-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.step-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  background: var(--color-surface);
+  font-size: 13px;
+  transition: border-color var(--transition), background var(--transition);
+}
+
+/* Number badge */
+.step-badge {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  font-size: 11px;
+  font-weight: 700;
+  flex-shrink: 0;
+  background: var(--color-border);
+  color: var(--color-text-muted);
+  transition: background var(--transition), color var(--transition);
+}
+
+/* Label text */
+.step-label-text {
+  flex: 1;
+  color: var(--color-text-muted);
+  transition: color var(--transition);
+}
+
+/* Check mark — hidden by default, visible when step is done */
+.step-check {
+  font-size: 12px;
+  color: #34d399;
+  opacity: 0;
+  transition: opacity var(--transition);
+  flex-shrink: 0;
+}
+
+/* ── Active step ─────────────────────────────────────────────────────── */
+
+.step-item.active {
+  border-color: var(--color-primary);
+  background: rgba(59, 130, 246, 0.08);
+}
+
+.step-item.active .step-badge {
+  background: var(--color-primary);
+  color: #fff;
+}
+
+.step-item.active .step-label-text {
+  color: var(--color-text);
+  font-weight: 500;
+}
+
+/* ── Completed step ──────────────────────────────────────────────────── */
+
+.step-item.done {
+  border-color: rgba(52, 211, 153, 0.2);
+}
+
+.step-item.done .step-badge {
+  background: rgba(52, 211, 153, 0.15);
+  color: #34d399;
+}
+
+.step-item.done .step-label-text {
+  color: var(--color-text-secondary);
+}
+
+.step-item.done .step-check {
+  opacity: 1;
+}
+
+/* ── Hint text below steps ────────────────────────────────────────────── */
+
+.progress-hint {
+  font-size: 12px;
+  color: var(--color-text-muted);
+  line-height: 1.6;
+  text-align: center;
+  padding: 0 4px;
+}
+
+/* ── Cancel/reset button ──────────────────────────────────────────────── */
+
+.btn-reset {
+  align-self: center;
+  padding: 7px 18px;
+  background: transparent;
+  color: var(--color-text-muted);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  font-size: 12px;
+  cursor: pointer;
+  transition: color var(--transition), border-color var(--transition);
+}
+
+.btn-reset:hover {
+  color: #f87171;
+  border-color: rgba(248, 113, 113, 0.4);
+}

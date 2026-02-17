@@ -1,0 +1,51 @@
+<div class="exchange-screen-header">
+  <button class="btn-back" aria-label="Go back">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+      <polyline points="15 18 9 12 15 6" />
+    </svg>
+  </button>
+  <span class="exchange-screen-title">BitBNS Report Extraction</span>
+</div>
+
+<div class="exchange-screen-body">
+
+  <!-- View A: Date Selection Form (default) -->
+  <div id="view-form">
+    <p class="bitbns-desc">
+      Select the date range for your BitBNS trade report.
+      The report will be emailed and automatically imported into KoinX.
+    </p>
+
+    <form id="report-form" class="date-form" novalidate>
+      <div class="form-group">
+        <label class="form-label" for="from-date">From Date</label>
+        <input type="date" id="from-date" class="form-input" required />
+      </div>
+
+      <div class="form-group">
+        <label class="form-label" for="to-date">To Date</label>
+        <input type="date" id="to-date" class="form-input" required />
+      </div>
+
+      <div id="form-error" class="form-error hidden" role="alert"></div>
+
+      <button type="submit" class="btn-submit" id="btn-submit">
+        Start Extraction
+      </button>
+    </form>
+  </div>
+
+  <!-- View B: Job In Progress -->
+  <div id="view-progress" class="hidden">
+    <div class="progress-card">
+      <ul class="step-list" id="step-list" aria-label="Extraction progress">
+        <!-- Populated by bitbns.js -->
+      </ul>
+      <p class="progress-hint" id="progress-hint"></p>
+      <button type="button" id="btn-reset" class="btn-reset">
+        Cancel &amp; Start Over
+      </button>
+    </div>
+  </div>
+
+</div>
